@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MadDroidEmu Kernel Team <kernel@madcodelab.local>
+Date: Sun, 6 Dec 2026 11:14:00 +0700
+Subject: [PATCH 5/5] power: supply: report realistic OEM battery telemetry from Device Tree
+
+Applies nominal temperature, voltage, and capacity metadata from /chosen/maddroid,battery-*
+when the virtual battery driver reports placeholder zeroes.
+---
+ drivers/power/supply/power_supply_sysfs.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
+index 111111111111..222222222222 100644
+--- a/drivers/power/supply/power_supply_sysfs.c
++++ b/drivers/power/supply/power_supply_sysfs.c
+@@ -14,6 +14,7 @@
+ #include <linux/kernel.h>
+ #include <linux/device.h>
++#include <linux/of.h>
+ #include <linux/power_supply.h>
+ #include <linux/slab.h>
+ #include <linux/stat.h>
+@@ -264,6 +265,29 @@ static ssize_t power_supply_show_property(struct device *dev,
+ 			return ret;
+ 	}
+ 
++	if (psp == POWER_SUPPLY_PROP_TEMP && value.intval <= 0) {
++		struct device_node *chosen = of_find_node_by_path("/chosen");
++		u32 dt_temp = 0;
++		if (chosen) {
++			if (of_property_read_u32(chosen, "maddroid,battery-temp-deci-c", &dt_temp) == 0 && dt_temp > 0)
++				value.intval = (int)dt_temp;
++			of_node_put(chosen);
++		}
++	}
++
++	if (psp == POWER_SUPPLY_PROP_VOLTAGE_NOW && value.intval <= 0) {
++		struct device_node *chosen = of_find_node_by_path("/chosen");
++		u32 dt_mv = 0;
++		if (chosen) {
++			if (of_property_read_u32(chosen, "maddroid,battery-voltage-mv", &dt_mv) == 0 && dt_mv > 0)
++				value.intval = (int)(dt_mv * 1000);
++			of_node_put(chosen);
++		}
++	}
++
+ 	if (psp == POWER_SUPPLY_PROP_STATUS)
+ 		return sysfs_emit(buf, "%s\n",
+ 				  power_supply_status_text[value.intval]);
+-- 
+2.45.0

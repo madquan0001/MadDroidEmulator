@@ -1,0 +1,80 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MadDroidEmu Kernel Team <kernel@madcodelab.local>
+Date: Sun, 6 Dec 2026 11:10:00 +0700
+Subject: [PATCH 1/5] arm64: cpuinfo: serve Device-Tree hardware-fidelity SoC profile
+
+Reads optional /chosen/maddroid,cpuinfo-override and /chosen/maddroid,soc-hardware
+from Flattened Device Tree so /proc/cpuinfo presents exact real-device ARM64
+big.LITTLE topology without exposing Apple Silicon implementer 0x61.
+---
+ arch/arm64/kernel/cpuinfo.c | 42 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/arch/arm64/kernel/cpuinfo.c b/arch/arm64/kernel/cpuinfo.c
+index 111111111111..222222222222 100644
+--- a/arch/arm64/kernel/cpuinfo.c
++++ b/arch/arm64/kernel/cpuinfo.c
+@@ -18,6 +18,7 @@
+ #include <linux/elf.h>
+ #include <linux/init.h>
+ #include <linux/kernel.h>
++#include <linux/of.h>
+ #include <linux/personality.h>
+ #include <linux/preempt.h>
+ #include <linux/printk.h>
+@@ -122,6 +123,37 @@ static const char *const compat_hwcap2_str[] = {
+ 	NULL
+ };
+ 
++static const char *maddroid_dt_string(const char *prop_name)
++{
++	struct device_node *chosen;
++	const char *value = NULL;
++
++	chosen = of_find_node_by_path("/chosen");
++	if (!chosen)
++		return NULL;
++
++	of_property_read_string(chosen, prop_name, &value);
++	of_node_put(chosen);
++	return value;
++}
++
++static bool maddroid_emit_dt_cpuinfo(struct seq_file *m)
++{
++	const char *override_block = maddroid_dt_string("maddroid,cpuinfo-block");
++	if (!override_block || override_block[0] == '\0')
++		return false;
++
++	seq_puts(m, override_block);
++	return true;
++}
++
+ static int c_show(struct seq_file *m, void *v)
+ {
+ 	int i, j;
+ 	bool compat = personality(current->personality) == PER_LINUX32;
+ 
++	if (maddroid_emit_dt_cpuinfo(m))
++		return 0;
++
+ 	for_each_online_cpu(i) {
+ 		struct cpuinfo_arm64 *cpuinfo = &per_cpu(cpu_data, i);
+ 		u32 midr = cpuinfo->reg_midr;
+@@ -187,6 +219,16 @@ static int c_show(struct seq_file *m, void *v)
+ 		seq_printf(m, "CPU revision\t: %d\n\n", MIDR_REVISION(midr));
+ 	}
+ 
++	{
++		const char *soc_hw = maddroid_dt_string("maddroid,soc-hardware");
++		const char *serial = maddroid_dt_string("maddroid,serial");
++		if (soc_hw && soc_hw[0] != '\0')
++			seq_printf(m, "Hardware\t: %s\n", soc_hw);
++		if (serial && serial[0] != '\0')
++			seq_printf(m, "Serial\t\t: %s\n", serial);
++	}
++
+ 	return 0;
+ }
+-- 
+2.45.0

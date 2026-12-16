@@ -1,0 +1,33 @@
+{
+  "id": "fps_standard",
+  "name": "FPS Standard (WASD + Mouse Aim)",
+  "bindings": [
+    {
+      "id": "move_wasd",
+      "action": "dpad_wasd",
+      "keyCodes": [13, 1, 0, 2],
+      "anchor": { "x": 0.18, "y": 0.72 },
+      "radius": 0.11,
+      "sensitivityX": 1.0,
+      "sensitivityY": 1.0
+    },
+    {
+      "id": "camera_aim",
+      "action": "mouse_aim",
+      "keyCodes": [],
+      "anchor": { "x": 0.65, "y": 0.48 },
+      "radius": 0.25,
+      "sensitivityX": 0.0025,
+      "sensitivityY": 0.0025
+    },
+    {
+      "id": "primary_fire",
+      "action": "fire",
+      "keyCodes": [49],
+      "anchor": { "x": 0.86, "y": 0.76 },
+      "radius": 0.04,
+      "sensitivityX": 1.0,
+      "sensitivityY": 1.0
+    }
+  ]
+}

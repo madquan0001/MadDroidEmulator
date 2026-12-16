@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MadDroidEmu Kernel Team <kernel@madcodelab.local>
+Date: Sun, 6 Dec 2026 11:12:00 +0700
+Subject: [PATCH 3/5] input: virtio_input: rename touchscreen device from Device Tree
+
+Replaces generic VirtIO/QEMU input device names with OEM touchscreen names
+(e.g. sec_touchscreen, fts_ts, clearpad) from /chosen/maddroid,touch-name.
+---
+ drivers/virtio/virtio_input.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/virtio/virtio_input.c b/drivers/virtio/virtio_input.c
+index 111111111111..222222222222 100644
+--- a/drivers/virtio/virtio_input.c
++++ b/drivers/virtio/virtio_input.c
+@@ -8,6 +8,7 @@
+ #include <linux/input.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/virtio.h>
+ #include <linux/virtio_config.h>
+ #include <uapi/linux/virtio_ids.h>
+@@ -248,6 +249,23 @@ static int virtinput_probe(struct virtio_device *vdev)
+ 	vi->idev->name = vi->name;
+ 	vi->idev->phys = vi->phys;
+ 	vi->idev->uniq = vi->serial;
++
++	{
++		struct device_node *chosen = of_find_node_by_path("/chosen");
++		const char *touch_name = NULL;
++
++		if (chosen) {
++			of_property_read_string(chosen, "maddroid,touch-name", &touch_name);
++			of_node_put(chosen);
++		}
++		if (touch_name && touch_name[0] != '\0' &&
++		    (strstr(vi->name, "QEMU") || strstr(vi->name, "Virtio") || strstr(vi->name, "Tablet"))) {
++			strscpy(vi->name, touch_name, sizeof(vi->name));
++			strscpy(vi->phys, "i2c-1/input0", sizeof(vi->phys));
++			vi->idev->id.bustype = BUS_I2C;
++			vi->idev->id.vendor = 0x04e8;
++		}
++	}
+ 
+ 	/* set up the input device */
+ 	err = input_register_device(vi->idev);
+-- 
+2.45.0

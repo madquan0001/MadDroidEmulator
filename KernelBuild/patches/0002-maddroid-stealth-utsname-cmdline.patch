@@ -1,0 +1,111 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MadDroidEmu Kernel Team <kernel@madcodelab.local>
+Date: Sun, 6 Dec 2026 11:11:00 +0700
+Subject: [PATCH 2/5] kernel: utsname & procfs: apply Device-Tree release, version, and clean cmdline
+
+Applies /chosen/maddroid,kernel-release, /chosen/maddroid,kernel-version, and
+/chosen/maddroid,clean-cmdline at early boot so uname(2), /proc/version, and
+/proc/cmdline match the target physical OEM handset cleanly.
+---
+ fs/proc/cmdline.c | 16 +++++++++++++++-
+ fs/proc/version.c | 16 +++++++++++++++-
+ init/version.c    | 24 ++++++++++++++++++++++++
+ 3 files changed, 54 insertions(+), 2 deletions(-)
+
+diff --git a/fs/proc/cmdline.c b/fs/proc/cmdline.c
+index 111111111111..222222222222 100644
+--- a/fs/proc/cmdline.c
++++ b/fs/proc/cmdline.c
+@@ -2,11 +2,25 @@
+ #include <linux/fs.h>
+ #include <linux/init.h>
++#include <linux/of.h>
+ #include <linux/proc_fs.h>
+ #include <linux/seq_file.h>
+ 
+ static int cmdline_proc_show(struct seq_file *m, void *v)
+ {
+-	seq_puts(m, saved_command_line);
++	struct device_node *chosen = of_find_node_by_path("/chosen");
++	const char *clean_cmdline = NULL;
++
++	if (chosen) {
++		of_property_read_string(chosen, "maddroid,clean-cmdline", &clean_cmdline);
++		of_node_put(chosen);
++	}
++
++	if (clean_cmdline && clean_cmdline[0] != '\0')
++		seq_puts(m, clean_cmdline);
++	else
++		seq_puts(m, saved_command_line);
++
+ 	seq_putc(m, '\n');
+ 	return 0;
+ }
+diff --git a/fs/proc/version.c b/fs/proc/version.c
+index 111111111111..222222222222 100644
+--- a/fs/proc/version.c
++++ b/fs/proc/version.c
+@@ -2,13 +2,27 @@
+ #include <linux/fs.h>
+ #include <linux/init.h>
++#include <linux/of.h>
+ #include <linux/kernel.h>
+ #include <linux/proc_fs.h>
+ #include <linux/seq_file.h>
+ #include <linux/utsname.h>
+ 
+ static int version_proc_show(struct seq_file *m, void *v)
+ {
++	struct device_node *chosen = of_find_node_by_path("/chosen");
++	const char *custom_version = NULL;
++
++	if (chosen) {
++		of_property_read_string(chosen, "maddroid,kernel-version", &custom_version);
++		of_node_put(chosen);
++	}
++
++	if (custom_version && custom_version[0] != '\0') {
++		seq_printf(m, "%s\n", custom_version);
++		return 0;
++	}
++
+ 	seq_printf(m, linux_proc_banner,
+ 		utsname()->sysname,
+ 		utsname()->release,
+diff --git a/init/version.c b/init/version.c
+index 111111111111..222222222222 100644
+--- a/init/version.c
++++ b/init/version.c
+@@ -10,6 +10,7 @@
+ #include <linux/build-salt.h>
+ #include <linux/elfnote-lto.h>
+ #include <linux/export.h>
++#include <linux/of.h>
+ #include <linux/uts.h>
+ #include <linux/utsname.h>
+ #include <generated/utsrelease.h>
+@@ -40,3 +41,26 @@ const char linux_banner[] =
+ 	"Linux version " UTS_RELEASE " (" LINUX_COMPILE_BY "@"
+ 	LINUX_COMPILE_HOST ") (" LINUX_COMPILER ") " UTS_VERSION "\n";
+ EXPORT_SYMBOL_GPL(linux_banner);
++
++static int __init maddroid_apply_dt_utsname(void)
++{
++	struct device_node *chosen;
++	const char *dt_release = NULL;
++
++	chosen = of_find_node_by_path("/chosen");
++	if (!chosen)
++		return 0;
++
++	if (of_property_read_string(chosen, "maddroid,kernel-release", &dt_release) == 0 &&
++	    dt_release && dt_release[0] != '\0') {
++		strscpy(init_uts_ns.name.release, dt_release, sizeof(init_uts_ns.name.release));
++	}
++	of_node_put(chosen);
++	return 0;
++}
++late_initcall(maddroid_apply_dt_utsname);
+-- 
+2.45.0

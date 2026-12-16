@@ -1,0 +1,206 @@
+{
+  "id": "google_pixel_8_pro",
+  "manufacturer": "Google",
+  "marketingName": "Pixel 8 Pro",
+  "modelCode": "GC3VE",
+  "codename": "husky",
+  "architecture": "arm64-v8a",
+  "ramMegabytes": 12288,
+  "storageGigabytes": 256,
+  "soc": {
+    "vendor": "Google",
+    "marketingName": "Google Tensor G3",
+    "socModelCode": "GS301",
+    "boardPlatform": "zuma",
+    "hardwareName": "husky",
+    "bootHardwareName": "husky",
+    "cpuHardwareLine": "Google Tensor G3",
+    "featuresLine": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti",
+    "kernelRelease": "5.15.137-android14-11-g6b98d03a91e4-ab11583012",
+    "kernelVersionString": "Linux version 5.15.137-android14-11-g6b98d03a91e4-ab11583012 (build-user@build-host) (Android (10087095, +pgo, +bolt, +lto, -mlgo, based on r487747c) clang version 17.0.2, LLD 17.0.2) #1 SMP PREEMPT Fri May 31 11:05:19 UTC 2024",
+    "inputTouchDeviceName": "fts",
+    "batterySupplyName": "battery",
+    "clusters": [
+      {
+        "name": "silver-a510",
+        "coreCount": 4,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x1",
+        "partHex": "0xd46",
+        "revision": 1,
+        "maxFrequencyKHz": 1704000,
+        "bogoMIPS": "49.15"
+      },
+      {
+        "name": "gold-a715",
+        "coreCount": 4,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x1",
+        "partHex": "0xd4d",
+        "revision": 0,
+        "maxFrequencyKHz": 2367000,
+        "bogoMIPS": "49.15"
+      },
+      {
+        "name": "prime-x3",
+        "coreCount": 1,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x1",
+        "partHex": "0xd4e",
+        "revision": 0,
+        "maxFrequencyKHz": 2914000,
+        "bogoMIPS": "49.15"
+      }
+    ]
+  },
+  "gpu": {
+    "vendor": "ARM",
+    "glVendor": "ARM",
+    "glRenderer": "Mali-G715",
+    "glVersion": "OpenGL ES 3.2 v1.r44p1-01eac0.713a9f4b28e1102a5c3",
+    "glShadingLanguageVersion": "OpenGL ES GLSL ES 3.20",
+    "vulkanVendorID": 5045,
+    "vulkanDeviceID": 2818744320,
+    "vulkanDriverVersion": 184553472,
+    "vulkanAPIVersion": 4206865,
+    "vulkanDeviceName": "Mali-G715",
+    "eglVendor": "Android"
+  },
+  "display": {
+    "widthPixels": 1344,
+    "heightPixels": 2992,
+    "densityDPI": 489,
+    "refreshRateHz": 120,
+    "hasPunchHoleCutout": true,
+    "supportsWideColorGamut": true,
+    "supportsHDR10": true
+  },
+  "build": {
+    "brand": "google",
+    "manufacturer": "Google",
+    "model": "Pixel 8 Pro",
+    "device": "husky",
+    "productName": "husky",
+    "board": "husky",
+    "buildID": "AP2A.240705.005",
+    "displayID": "AP2A.240705.005",
+    "incremental": "11944170",
+    "releaseVersion": "14",
+    "sdkInt": 34,
+    "securityPatchDate": "2024-07-05",
+    "fingerprint": "google/husky/husky:14/AP2A.240705.005/11944170:user/release-keys",
+    "buildDescription": "husky-user 14 AP2A.240705.005 11944170 release-keys",
+    "buildTags": "release-keys",
+    "buildType": "user",
+    "buildUser": "android-build",
+    "buildHost": "r-71bc1f322a80",
+    "buildDateUTC": 1718012719,
+    "firstAPILevel": 34,
+    "oemProperties": {
+      "ro.boot.hardware.sku": "GC3VE",
+      "ro.boot.hardware.revision": "MP1.0",
+      "ro.boot.hardware.platform": "zuma",
+      "ro.hardware.chipname": "GS301"
+    }
+  },
+  "telephony": {
+    "tacPrefixes": ["35129018", "35847219"],
+    "wifiOUIPrefixes": ["3C:5A:B4", "F4:F5:D8", "D8:6C:63"],
+    "bluetoothOUIPrefixes": ["3C:5A:B4", "F4:F5:D8"],
+    "serialPrefix": "3A18",
+    "serialLength": 14,
+    "defaultCountryISO": "vn",
+    "defaultMCC": "452",
+    "defaultMNC": "04",
+    "defaultOperatorName": "Viettel",
+    "defaultTimezone": "Asia/Ho_Chi_Minh",
+    "defaultLocale": "vi-VN"
+  },
+  "battery": {
+    "capacityMah": 5050,
+    "initialPercent": 80,
+    "nominalVoltageMillivolts": 4160,
+    "nominalTemperatureDeciCelsius": 321,
+    "technology": "Li-ion"
+  },
+  "sensors": [
+    {
+      "kind": "accelerometer",
+      "vendor": "Bosch",
+      "chipName": "BMI323 Accelerometer",
+      "baselineValues": [0.01, 0.09, 9.806],
+      "jitterSigma": 0.016
+    },
+    {
+      "kind": "gyroscope",
+      "vendor": "Bosch",
+      "chipName": "BMI323 Gyroscope",
+      "baselineValues": [0.0, 0.0, 0.0],
+      "jitterSigma": 0.0021
+    },
+    {
+      "kind": "magnetic-field",
+      "vendor": "MEMSIC",
+      "chipName": "MMC56X3X Magnetometer",
+      "baselineValues": [25.2, -10.8, -38.1],
+      "jitterSigma": 0.12
+    },
+    {
+      "kind": "light",
+      "vendor": "AMS",
+      "chipName": "TMD3719 Ambient Light",
+      "baselineValues": [205.0],
+      "jitterSigma": 1.7
+    },
+    {
+      "kind": "proximity",
+      "vendor": "AMS",
+      "chipName": "TMD3719 Proximity",
+      "baselineValues": [5.0],
+      "jitterSigma": 0.0
+    },
+    {
+      "kind": "pressure",
+      "vendor": "Bosch",
+      "chipName": "BMP580 Barometer",
+      "baselineValues": [1011.2],
+      "jitterSigma": 0.04
+    }
+  ],
+  "systemFeatures": [
+    "com.google.android.feature.PIXEL_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2017_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2018_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2019_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2020_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2021_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2022_EXPERIENCE",
+    "com.google.android.feature.PIXEL_2023_EXPERIENCE",
+    "android.hardware.bluetooth",
+    "android.hardware.bluetooth_le",
+    "android.hardware.camera.any",
+    "android.hardware.camera.ar",
+    "android.hardware.fingerprint",
+    "android.hardware.location.gps",
+    "android.hardware.nfc",
+    "android.hardware.nfc.hce",
+    "android.hardware.nfc.hcef",
+    "android.hardware.opengles.aep",
+    "android.hardware.sensor.accelerometer",
+    "android.hardware.sensor.barometer",
+    "android.hardware.sensor.compass",
+    "android.hardware.sensor.gyroscope",
+    "android.hardware.sensor.hifi_sensors",
+    "android.hardware.telephony",
+    "android.hardware.usb.accessory",
+    "android.hardware.usb.host",
+    "android.hardware.uwb",
+    "android.hardware.vulkan.version",
+    "android.hardware.wifi",
+    "android.hardware.wifi.rtt"
+  ],
+  "userAgentTemplate": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro Build/AP2A.240705.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.6478.134 Mobile Safari/537.36"
+}

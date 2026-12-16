@@ -1,0 +1,197 @@
+{
+  "id": "sony_xperia_1_v",
+  "manufacturer": "Sony",
+  "marketingName": "Xperia 1 V",
+  "modelCode": "XQ-DQ72",
+  "codename": "pdx234",
+  "architecture": "arm64-v8a",
+  "ramMegabytes": 12288,
+  "storageGigabytes": 256,
+  "soc": {
+    "vendor": "Qualcomm",
+    "marketingName": "Snapdragon 8 Gen 2",
+    "socModelCode": "SM8550-AB",
+    "boardPlatform": "kalama",
+    "hardwareName": "qcom",
+    "bootHardwareName": "qcom",
+    "cpuHardwareLine": "Qualcomm Technologies, Inc. Kalama",
+    "featuresLine": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti",
+    "kernelRelease": "5.15.137-android13-8-00018-g6a7c2e190b21-ab11294510",
+    "kernelVersionString": "Linux version 5.15.137-android13-8-00018-g6a7c2e190b21-ab11294510 (build-user@build-host) (Android clang version 14.0.7, LLD 14.0.7) #1 SMP PREEMPT Wed May 15 06:21:44 JST 2024",
+    "inputTouchDeviceName": "clearpad",
+    "batterySupplyName": "battery",
+    "clusters": [
+      {
+        "name": "silver-a510",
+        "coreCount": 3,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x1",
+        "partHex": "0xd46",
+        "revision": 1,
+        "maxFrequencyKHz": 2016000,
+        "bogoMIPS": "38.40"
+      },
+      {
+        "name": "gold-a710",
+        "coreCount": 2,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x2",
+        "partHex": "0xd47",
+        "revision": 0,
+        "maxFrequencyKHz": 2803200,
+        "bogoMIPS": "38.40"
+      },
+      {
+        "name": "gold-a715",
+        "coreCount": 2,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x1",
+        "partHex": "0xd4d",
+        "revision": 0,
+        "maxFrequencyKHz": 2803200,
+        "bogoMIPS": "38.40"
+      },
+      {
+        "name": "prime-x3",
+        "coreCount": 1,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x1",
+        "partHex": "0xd4e",
+        "revision": 0,
+        "maxFrequencyKHz": 3187200,
+        "bogoMIPS": "38.40"
+      }
+    ]
+  },
+  "gpu": {
+    "vendor": "Qualcomm",
+    "glVendor": "Qualcomm",
+    "glRenderer": "Adreno (TM) 740",
+    "glVersion": "OpenGL ES 3.2 V@0746.0 (GIT@2a18f7c001, I67b14d20e3, 1711023490)",
+    "glShadingLanguageVersion": "OpenGL ES GLSL ES 3.20",
+    "vulkanVendorID": 20803,
+    "vulkanDeviceID": 1124336641,
+    "vulkanDriverVersion": 2147484394,
+    "vulkanAPIVersion": 4206865,
+    "vulkanDeviceName": "Adreno (TM) 740",
+    "eglVendor": "Android"
+  },
+  "display": {
+    "widthPixels": 1644,
+    "heightPixels": 3840,
+    "densityDPI": 640,
+    "refreshRateHz": 120,
+    "hasPunchHoleCutout": false,
+    "supportsWideColorGamut": true,
+    "supportsHDR10": true
+  },
+  "build": {
+    "brand": "Sony",
+    "manufacturer": "Sony",
+    "model": "XQ-DQ72",
+    "device": "XQ-DQ72",
+    "productName": "XQ-DQ72_SEA",
+    "board": "kalama",
+    "buildID": "67.1.A.2.256",
+    "displayID": "67.1.A.2.256",
+    "incremental": "067001A002025600284719201",
+    "releaseVersion": "14",
+    "sdkInt": 34,
+    "securityPatchDate": "2024-06-01",
+    "fingerprint": "Sony/XQ-DQ72_SEA/XQ-DQ72:14/67.1.A.2.256/067001A002025600284719201:user/release-keys",
+    "buildDescription": "XQ-DQ72_SEA-user 14 67.1.A.2.256 067001A002025600284719201 release-keys",
+    "buildTags": "release-keys",
+    "buildType": "user",
+    "buildUser": "BuildUser",
+    "buildHost": "BuildHost",
+    "buildDateUTC": 1715721704,
+    "firstAPILevel": 33,
+    "oemProperties": {
+      "ro.semc.product.model": "XQ-DQ72",
+      "ro.semc.product.name": "Xperia 1 V",
+      "ro.semc.product.device": "XQ-DQ",
+      "ro.semc.version.sw": "1327-9114",
+      "ro.semc.version.sw_revision": "67.1.A.2.256",
+      "ro.somc.product.version": "67.1.A.2.256"
+    }
+  },
+  "telephony": {
+    "tacPrefixes": ["35185183", "35891142"],
+    "wifiOUIPrefixes": ["00:1D:BA", "30:75:12", "40:2B:A1"],
+    "bluetoothOUIPrefixes": ["00:1D:BA", "30:75:12"],
+    "serialPrefix": "HQ63",
+    "serialLength": 10,
+    "defaultCountryISO": "vn",
+    "defaultMCC": "452",
+    "defaultMNC": "04",
+    "defaultOperatorName": "Viettel",
+    "defaultTimezone": "Asia/Ho_Chi_Minh",
+    "defaultLocale": "vi-VN"
+  },
+  "battery": {
+    "capacityMah": 5000,
+    "initialPercent": 74,
+    "nominalVoltageMillivolts": 4110,
+    "nominalTemperatureDeciCelsius": 329,
+    "technology": "Li-ion"
+  },
+  "sensors": [
+    {
+      "kind": "accelerometer",
+      "vendor": "Bosch",
+      "chipName": "BMI263 Accelerometer",
+      "baselineValues": [0.02, 0.08, 9.807],
+      "jitterSigma": 0.017
+    },
+    {
+      "kind": "gyroscope",
+      "vendor": "Bosch",
+      "chipName": "BMI263 Gyroscope",
+      "baselineValues": [0.0, 0.0, 0.0],
+      "jitterSigma": 0.0024
+    },
+    {
+      "kind": "magnetic-field",
+      "vendor": "AKM",
+      "chipName": "AK09918 Magnetometer",
+      "baselineValues": [23.8, -9.7, -37.1],
+      "jitterSigma": 0.13
+    },
+    {
+      "kind": "light",
+      "vendor": "ROHM",
+      "chipName": "RPR-0521 Ambient Light",
+      "baselineValues": [180.0],
+      "jitterSigma": 1.5
+    },
+    {
+      "kind": "pressure",
+      "vendor": "Bosch",
+      "chipName": "BMP380 Barometer",
+      "baselineValues": [1011.9],
+      "jitterSigma": 0.04
+    }
+  ],
+  "systemFeatures": [
+    "android.hardware.bluetooth",
+    "android.hardware.bluetooth_le",
+    "android.hardware.camera.any",
+    "android.hardware.camera.ar",
+    "android.hardware.fingerprint",
+    "android.hardware.location.gps",
+    "android.hardware.nfc",
+    "android.hardware.opengles.aep",
+    "android.hardware.sensor.accelerometer",
+    "android.hardware.sensor.barometer",
+    "android.hardware.sensor.compass",
+    "android.hardware.sensor.gyroscope",
+    "android.hardware.telephony",
+    "android.hardware.vulkan.version",
+    "android.hardware.wifi"
+  ],
+  "userAgentTemplate": "Mozilla/5.0 (Linux; Android 14; XQ-DQ72 Build/67.1.A.2.256; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.6478.134 Mobile Safari/537.36"
+}

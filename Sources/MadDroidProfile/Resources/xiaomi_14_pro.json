@@ -1,0 +1,198 @@
+{
+  "id": "xiaomi_14_pro",
+  "manufacturer": "Xiaomi",
+  "marketingName": "Xiaomi 14 Pro",
+  "modelCode": "23116PN5BC",
+  "codename": "shennong",
+  "architecture": "arm64-v8a",
+  "ramMegabytes": 16384,
+  "storageGigabytes": 512,
+  "soc": {
+    "vendor": "Qualcomm",
+    "marketingName": "Snapdragon 8 Gen 3",
+    "socModelCode": "SM8650-AB",
+    "boardPlatform": "pineapple",
+    "hardwareName": "qcom",
+    "bootHardwareName": "qcom",
+    "cpuHardwareLine": "Qualcomm Technologies, Inc. Pineapple",
+    "featuresLine": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti",
+    "kernelRelease": "6.1.57-android14-11-g9f3c7d2a1b4e-ab11420987",
+    "kernelVersionString": "Linux version 6.1.57-android14-11-g9f3c7d2a1b4e-ab11420987 (build-user@build-host) (Android clang version 17.0.2, LLD 17.0.2) #1 SMP PREEMPT Mon May 20 18:14:22 CST 2024",
+    "inputTouchDeviceName": "fts_ts",
+    "batterySupplyName": "battery",
+    "clusters": [
+      {
+        "name": "silver-a520",
+        "coreCount": 2,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x0",
+        "partHex": "0xd80",
+        "revision": 1,
+        "maxFrequencyKHz": 2265600,
+        "bogoMIPS": "38.40"
+      },
+      {
+        "name": "gold-a720-low",
+        "coreCount": 2,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x0",
+        "partHex": "0xd81",
+        "revision": 1,
+        "maxFrequencyKHz": 2956800,
+        "bogoMIPS": "38.40"
+      },
+      {
+        "name": "gold-a720-high",
+        "coreCount": 3,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x0",
+        "partHex": "0xd81",
+        "revision": 1,
+        "maxFrequencyKHz": 3148800,
+        "bogoMIPS": "38.40"
+      },
+      {
+        "name": "prime-x4",
+        "coreCount": 1,
+        "implementerHex": "0x41",
+        "architecture": 8,
+        "variantHex": "0x0",
+        "partHex": "0xd82",
+        "revision": 1,
+        "maxFrequencyKHz": 3302400,
+        "bogoMIPS": "38.40"
+      }
+    ]
+  },
+  "gpu": {
+    "vendor": "Qualcomm",
+    "glVendor": "Qualcomm",
+    "glRenderer": "Adreno (TM) 750",
+    "glVersion": "OpenGL ES 3.2 V@0762.10 (GIT@819e0f23c1, I20d421f99a, 1714975101)",
+    "glShadingLanguageVersion": "OpenGL ES GLSL ES 3.20",
+    "vulkanVendorID": 20803,
+    "vulkanDeviceID": 1124403713,
+    "vulkanDriverVersion": 2147484408,
+    "vulkanAPIVersion": 4206865,
+    "vulkanDeviceName": "Adreno (TM) 750",
+    "eglVendor": "Android"
+  },
+  "display": {
+    "widthPixels": 1440,
+    "heightPixels": 3200,
+    "densityDPI": 522,
+    "refreshRateHz": 120,
+    "hasPunchHoleCutout": true,
+    "supportsWideColorGamut": true,
+    "supportsHDR10": true
+  },
+  "build": {
+    "brand": "Xiaomi",
+    "manufacturer": "Xiaomi",
+    "model": "23116PN5BC",
+    "device": "shennong",
+    "productName": "shennong",
+    "board": "pineapple",
+    "buildID": "UKQ1.230804.001",
+    "displayID": "UKQ1.230804.001",
+    "incremental": "V816.0.42.0.UNBCNXM",
+    "releaseVersion": "14",
+    "sdkInt": 34,
+    "securityPatchDate": "2024-06-01",
+    "fingerprint": "Xiaomi/shennong/shennong:14/UKQ1.230804.001/V816.0.42.0.UNBCNXM:user/release-keys",
+    "buildDescription": "shennong-user 14 UKQ1.230804.001 V816.0.42.0.UNBCNXM release-keys",
+    "buildTags": "release-keys",
+    "buildType": "user",
+    "buildUser": "builder",
+    "buildHost": "pangu-build-component-system-218940-x59d2",
+    "buildDateUTC": 1716200062,
+    "firstAPILevel": 34,
+    "oemProperties": {
+      "ro.miui.ui.version.name": "V816",
+      "ro.miui.ui.version.code": "15",
+      "ro.mi.os.version.name": "OS1.0",
+      "ro.mi.os.version.incremental": "OS1.0.42.0.UNBCNXM",
+      "ro.miui.region": "CN",
+      "ro.product.marketname": "Xiaomi 14 Pro"
+    }
+  },
+  "telephony": {
+    "tacPrefixes": ["86741806", "86591206"],
+    "wifiOUIPrefixes": ["64:CC:2E", "7C:1D:D9", "A4:50:46"],
+    "bluetoothOUIPrefixes": ["64:CC:2E", "7C:1D:D9"],
+    "serialPrefix": "3a9f",
+    "serialLength": 8,
+    "defaultCountryISO": "vn",
+    "defaultMCC": "452",
+    "defaultMNC": "04",
+    "defaultOperatorName": "Viettel",
+    "defaultTimezone": "Asia/Ho_Chi_Minh",
+    "defaultLocale": "vi-VN"
+  },
+  "battery": {
+    "capacityMah": 4880,
+    "initialPercent": 86,
+    "nominalVoltageMillivolts": 4210,
+    "nominalTemperatureDeciCelsius": 331,
+    "technology": "Li-poly"
+  },
+  "sensors": [
+    {
+      "kind": "accelerometer",
+      "vendor": "Bosch",
+      "chipName": "BMI260 Accelerometer",
+      "baselineValues": [-0.03, 0.11, 9.808],
+      "jitterSigma": 0.02
+    },
+    {
+      "kind": "gyroscope",
+      "vendor": "Bosch",
+      "chipName": "BMI260 Gyroscope",
+      "baselineValues": [0.0, 0.0, 0.0],
+      "jitterSigma": 0.0022
+    },
+    {
+      "kind": "magnetic-field",
+      "vendor": "MEMSIC",
+      "chipName": "MMC5633X Magnetometer",
+      "baselineValues": [21.0, -13.1, -39.0],
+      "jitterSigma": 0.15
+    },
+    {
+      "kind": "light",
+      "vendor": "Sensortek",
+      "chipName": "STK33562 Ambient Light",
+      "baselineValues": [240.0],
+      "jitterSigma": 2.0
+    },
+    {
+      "kind": "pressure",
+      "vendor": "Bosch",
+      "chipName": "BMP581 Barometer",
+      "baselineValues": [1010.8],
+      "jitterSigma": 0.04
+    }
+  ],
+  "systemFeatures": [
+    "android.hardware.bluetooth",
+    "android.hardware.bluetooth_le",
+    "android.hardware.camera.any",
+    "android.hardware.camera.ar",
+    "android.hardware.consumerir",
+    "android.hardware.fingerprint",
+    "android.hardware.location.gps",
+    "android.hardware.nfc",
+    "android.hardware.opengles.aep",
+    "android.hardware.sensor.accelerometer",
+    "android.hardware.sensor.barometer",
+    "android.hardware.sensor.compass",
+    "android.hardware.sensor.gyroscope",
+    "android.hardware.telephony",
+    "android.hardware.vulkan.version",
+    "android.hardware.wifi"
+  ],
+  "userAgentTemplate": "Mozilla/5.0 (Linux; Android 14; 23116PN5BC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.6478.134 Mobile Safari/537.36"
+}
